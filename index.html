@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Special Message for Huda ❤️</title>
+    
+    <style>
+        /* Base Reset and Global Settings */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* Prevent text selection */
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent; /* Remove mobile tap highlight */
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Prevent scrolling entirely */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Background Floating Emojis */
+        .bg-emoji-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.2;
+            animation: floatUp 8s linear infinite;
+            bottom: -10%;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Game Layout Container */
+        .game-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            z-index: 5;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 25px 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            max-width: 90%;
+            animation: fadeInDown 1s ease;
+        }
+
+        .header-section h1 {
+            color: #d63384;
+            margin-bottom: 8px;
+            font-size: 2rem;
+        }
+
+        .header-section p {
+            color: #4a4a4a;
+            font-size: 1.05rem;
+            line-height: 1.4;
+        }
+
+        /* The Runaway Button */
+        .runaway-btn {
+            position: absolute;
+            /* Centered initially */
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.4);
+            z-index: 10;
+            white-space: nowrap;
+            transition: top 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                        left 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                        transform 0.1s ease;
+        }
+
+        .runaway-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* Celebration Screen Styles */
+        .celebration-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #ffe3e3 0%, #fbc2eb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 100%;
+            animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card h1 {
+            font-size: 2.5rem;
+            color: #ff1f5a;
+            margin-bottom: 10px;
+        }
+
+        .card .subtext {
+            font-size: 1.2rem;
+            color: #4a4a4a;
+            margin-bottom: 25px;
+        }
+
+        .trophy {
+            font-size: 4rem;
+            margin-bottom: 25px;
+        }
+
+        .restart-btn {
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #11998e, #38ef7d);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(56, 239, 125, 0.4);
+            transition: transform 0.2s ease;
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Helper Utilities & Animations */
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .bounce-anim {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+
+        /* Confetti Particle Class */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            z-index: 101;
+            pointer-events: none;
+            animation: confettiFall 4s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-emoji-container" id="bgEmojiContainer"></div>
+
+    <div class="game-container" id="gameScreen">
+        <div class="header-section">
+            <h1>Hey Huda! ✨</h1>
+            <p>I have a special message for you. Just click the button below! 👇</p>
+        </div>
+
+        <button id="prankButton" class="runaway-btn">❤️ Huda, Click Here</button>
+    </div>
+
+    <div class="celebration-container hidden" id="celebrationScreen">
+        <div class="card">
+            <h1 class="bounce-anim">😂 Ullu Banaya!</h1>
+            <p class="subtext">Thanks for playing, Huda ❤️</p>
+            <div class="trophy">🏆🎉✨</div>
+            <button id="restartButton" class="restart-btn">Play Again 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        // Game configurations & target text phrases
+        const phrases = [
+            "❤️ Huda, idhar click karo!",
+            "😏 Udhar nahi... idhar!",
+            "😡 Ek kaam bhi nahi hota tumse!",
+            "🤣 Arey POJO fan, idhar!",
+            "😜 Bas ek aur click...",
+            "👀 Promise, ye last hai...",
+            "😂 Pakad ke dikhao!",
+            "🤭 Almost!",
+            "😈 Nahi... fir se try karo!",
+            "😝 Chalo ab pakad lo...",
+            "🤣 Ullu banaya!"
+        ];
+
+        let currentStep = 0;
+        const totalSteps = phrases.length;
+
+        // DOM Elements
+        const prankButton = document.getElementById('prankButton');
+        const gameScreen = document.getElementById('gameScreen');
+        const celebrationScreen = document.getElementById('celebrationScreen');
+        const restartButton = document.getElementById('restartButton');
+        const bgEmojiContainer = document.getElementById('bgEmojiContainer');
+
+        // Browser-safe sound generator using Web Audio API
+        function playClickSound() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5 note
+                oscillator.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.1); // Slide up to A5
+                
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.15);
+            } catch (e) {
+                console.log("Audio skipped.");
+            }
+        }
+
+        // Trigger mobile device vibration
+        function triggerVibration() {
+            if (navigator.vibrate) {
+                navigator.vibrate(40);
+            }
+        }
+
+        // Relocate the button inside safe viewport boundaries
+        function teleportButton() {
+            const btnWidth = prankButton.offsetWidth;
+            const btnHeight = prankButton.offsetHeight;
+            const margin = 25; 
+
+            const maxX = window.innerWidth - btnWidth - margin;
+            const maxY = window.innerHeight - btnHeight - margin;
+
+            let randomX = Math.max(margin, Math.floor(Math.random() * maxX));
+            let randomY = Math.max(margin, Math.floor(Math.random() * maxY));
+
+            // Keep it clear from overlapping the top header section
+            if (randomY < 250 && randomX > window.innerWidth * 0.1 && randomX < window.innerWidth * 0.9) {
+                randomY = Math.max(260, Math.floor(Math.random() * maxY));
+            }
+
+            prankButton.style.transform = "none"; 
+            prankButton.style.left = `${randomX}px`;
+            prankButton.style.top = `${randomY}px`;
+        }
+
+        // Main evasion runner logic
+        function handleButtonEvasion(e) {
+            if (e) e.preventDefault();
+            
+            if (currentStep < totalSteps) {
+                playClickSound();
+                triggerVibration();
+
+                prankButton.innerHTML = phrases[currentStep];
+                currentStep++;
+
+                teleportButton();
+            } else {
+                showCelebration();
+            }
+        }
+
+        // Desktop triggers
+        prankButton.addEventListener('mouseenter', (e) => {
+            if (currentStep < totalSteps) handleButtonEvasion(e);
+        });
+
+        // Mobile/Touch triggers
+        prankButton.addEventListener('touchstart', (e) => {
+            if (currentStep < totalSteps) handleButtonEvasion(e);
+        });
+
+        // Click fallback logic
+        prankButton.addEventListener('click', (e) => {
+            if (currentStep >= totalSteps) {
+                showCelebration();
+            } else {
+                handleButtonEvasion(e);
+            }
+        });
+
+        // Switch layouts over to the final celebration card state
+        function showCelebration() {
+            gameScreen.classList.add('hidden');
+            celebrationScreen.classList.remove('hidden');
+            createConfettiRain();
+        }
+
+        // Generate falling celebration elements
+        function createConfettiRain() {
+            const colors = ['#ff416c', '#ff4b2b', '#11998e', '#38ef7d', '#f9d423', '#007bff'];
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.transform = `scale(${Math.random() * 0.6 + 0.6})`;
+                celebrationScreen.appendChild(confetti);
+            }
+        }
+
+        // Setup background system aesthetics
+        function buildBackgroundDecor() {
+            const emojis = ['😂', '😜', '❤️', '😏', '✨', '🔥'];
+            setInterval(() => {
+                if (document.hidden) return;
+                const emoji = document.createElement('div');
+                emoji.classList.add('floating-emoji');
+                emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = Math.random() * 100 + 'vw';
+                emoji.style.fontSize = Math.random() * 1.5 + 1 + 'rem';
+                bgEmojiContainer.appendChild(emoji);
+
+                setTimeout(() => { emoji.remove(); }, 8000);
+            }, 600);
+        }
+
+        // Reset system environments
+        function resetPrankEngine() {
+            currentStep = 0;
+            prankButton.innerHTML = "❤️ Huda, Click Here";
+            
+            const dynamicConfettis = document.querySelectorAll('.confetti');
+            dynamicConfettis.forEach(el => el.remove());
+
+            prankButton.style.left = '50%';
+            prankButton.style.top = '55%';
+            prankButton.style.transform = 'translate(-50%, -50%)';
+
+            celebrationScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+        }
+
+        restartButton.addEventListener('click', resetPrankEngine);
+        window.onload = buildBackgroundDecor;
+    </script>
+</body>
+</html>
